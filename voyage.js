@@ -2,7 +2,6 @@
   const canvas = document.getElementById("voyage");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const labels = Array.from(document.querySelectorAll(".place-label"));
   const legend = document.getElementById("place-legend");
   const params = new URLSearchParams(location.search);
@@ -205,8 +204,7 @@
     skipped = true;
     cancelAnimationFrame(raf);
     scene(1);
-    const status = document.getElementById("voyage-status");
-    if (status) status.textContent = "From the coast of France to Acadia, and later across the continent.";
+
   }
 
   function frame(now) {
@@ -228,12 +226,19 @@
     raf = requestAnimationFrame(frame);
   }
 
-  function load(src) {
+  function load(src, attempt) {
+    attempt = attempt || 0;
     return new Promise((resolve, reject) => {
       const img = new Image();
       img.onload = () => resolve(img);
-      img.onerror = () => reject(new Error(src));
-      img.src = src;
+      img.onerror = () => {
+        if (attempt < 2) {
+          setTimeout(() => load(src, attempt + 1).then(resolve, reject), 600);
+        } else {
+          reject(new Error(src));
+        }
+      };
+      img.src = attempt ? src + "?retry=" + attempt : src;
     });
   }
 
@@ -247,7 +252,6 @@
     art.continent = continent;
     ready = true;
     if (forced && frames[forced] != null) scene(frames[forced]);
-    else if (reduce) finish();
     else play();
   }).catch(() => {
     const status = document.getElementById("voyage-status");
