@@ -135,7 +135,7 @@
       g.appendChild(nm);
       var dt = svgEl("text", { "class": "dt", x: 10, y: 39 });
       var y = years(p);
-      dt.textContent = y;
+      dt.textContent = p.step ? "Lisa's child" : y;
       g.appendChild(dt);
       var sps = spouseNames(p);
       if (sps.length) {
@@ -361,7 +361,8 @@
     var btn = el("button", { type: "button", "class": "pn" });
     btn.appendChild(document.createTextNode(tc(p.n)));
     var y = years(p);
-    if (y) btn.appendChild(el("span", { "class": "yrs" }, y));
+    if (p.step) btn.appendChild(el("span", { "class": "yrs" }, "Lisa's child"));
+    else if (y) btn.appendChild(el("span", { "class": "yrs" }, y));
     var sps = spouseNames(p);
     if (sps.length) btn.appendChild(el("span", { "class": "spo" }, "m. " + sps.join("; ")));
     btn.addEventListener("click", function () { selectPerson(id, { center: window.innerWidth <= 860 }); });
@@ -420,7 +421,15 @@
     var d = joinDatePlace(p.d, p.dp);
     if (b) addRow(dl, "Born", b);
     if (d) addRow(dl, "Died", d);
-    if (p.p) {
+    if (p.step) {
+      addRow(dl, "Parents", "Lisa, from her previous marriage");
+      if (p.p) {
+        var shown = el("span");
+        shown.appendChild(personButton(p.p));
+        shown.appendChild(document.createTextNode(", who married Lisa."));
+        addRow(dl, "Shown under", shown);
+      }
+    } else if (p.p) {
       var par = el("span");
       par.appendChild(personButton(p.p));
       if (p.op) par.appendChild(document.createTextNode(" and " + tc(p.op)));
@@ -447,17 +456,24 @@
       addRow(dl, p.s.length > 1 ? "Spouses" : "Spouse", ul);
     }
     var kids = kidsOf(id);
-    if (kids.length) {
+    var own = kids.filter(function (c) { return !P[c].step; });
+    var steps = kids.filter(function (c) { return P[c].step; });
+    function childList(ids) {
       var kul = el("ul");
-      kids.forEach(function (c) {
+      ids.forEach(function (c) {
         var li = el("li");
         li.appendChild(personButton(c));
         var cy = years(P[c]);
         if (cy) li.appendChild(el("span", { "class": "sub" }, " " + cy));
+        if (id === "p576" && P[c].op) {
+          li.appendChild(el("span", { "class": "sub" }, " · with " + tc(P[c].op)));
+        }
         kul.appendChild(li);
       });
-      addRow(dl, kids.length > 1 ? "Children" : "Child", kul);
+      return kul;
     }
+    if (own.length) addRow(dl, own.length > 1 ? "Children" : "Child", childList(own));
+    if (steps.length) addRow(dl, "Lisa's children from a previous marriage", childList(steps));
     if (p.lu) {
       var sp = el("span");
       sp.appendChild(document.createTextNode("Listed under "));
@@ -477,10 +493,18 @@
     if (p.nt && p.nt.length) {
       addRow(dl, "Notes in the book", p.nt.join("; "));
     }
+    if (p.an && p.an.length) {
+      addRow(dl, "Note", p.an.join(" "));
+    }
     ppBody.appendChild(dl);
     var act = el("p", { "class": "pp-actions" });
-    var a = el("a", { href: "chronicle/" + p.u }, "Read this entry in the chronicle");
-    act.appendChild(a);
+    if (p.added) {
+      var a = el("a", { href: "chronicle/" + p.u }, "Read Jerry's entry in the chronicle");
+      act.appendChild(a);
+    } else if (p.u) {
+      var a = el("a", { href: "chronicle/" + p.u }, "Read this entry in the chronicle");
+      act.appendChild(a);
+    }
     if (kids.length) {
       act.appendChild(document.createTextNode(" · "));
       var show = el("button", { type: "button", "class": "linklike" }, "Show the children in the tree");
