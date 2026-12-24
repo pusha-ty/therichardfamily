@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tree · The Richard Family</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="tree.css">
+</head>
+<body class="tree-page">
+  <p class="draft-bar">Draft for review · not published · therichardfamily.org</p>
+  <header class="site-header">
+    <a class="site-name" href="index.html">The Richard Family</a>
+    <nav class="site-nav" aria-label="Site"><a href="index.html">Home</a><a href="chronicle/index.html">Chronicle</a><a href="tree.html" aria-current="page">Tree</a><a href="corrections.html">Corrections</a><a href="hall-of-fame.html">Hall of Fame</a><a href="photos.html">Photographs</a><a href="bibliography.html">Bibliography</a><a href="family.html">Family</a></nav>
+  </header>
+
+  <main class="tree-main">
+    <h1 class="tree-title">The Family Tree</h1>
+    <p class="tree-intro">The descendants of Michel Richard dit Sansoucy, as Appendix 1 of the 2006 book lists them. Choose a name to see that person; <span class="tw-sample" aria-hidden="true">+</span> opens a branch.</p>
+
+    <div class="tree-tools">
+      <div class="tree-search" role="search">
+        <label for="tree-q">Find a person</label>
+        <input id="tree-q" type="search" autocomplete="off" spellcheck="false" placeholder="Name, for example Marguerite" aria-controls="tree-results">
+        <ol id="tree-results" class="tree-results" hidden></ol>
+      </div>
+      <div class="tree-views-wrap">
+      <div class="diagram-controls" id="diagram-controls" aria-label="Diagram controls">
+        <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+        <button type="button" id="zoom-fit">Fit</button>
+        <button type="button" id="collapse-all">Close branches</button>
+      </div>
+      <div class="tree-views" role="group" aria-label="View">
+        <button type="button" id="view-diagram" class="view-button">Diagram</button>
+        <button type="button" id="view-outline" class="view-button">Outline</button>
+      </div>
+      </div>
+    </div>
+
+    <div class="tree-stage" id="tree-stage">
+      <div class="diagram" id="diagram" tabindex="0" aria-label="Family tree diagram. Drag to move, scroll or pinch to zoom.">
+        <svg id="tree-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g id="tree-world">
+            <g id="tree-links" class="tree-links"></g>
+            <g id="tree-nodes"></g>
+          </g>
+        </svg>
+        <p class="diagram-hint" id="diagram-hint">Drag to move · scroll or pinch to zoom</p>
+      </div>
+      <div class="outline" id="outline" hidden>
+        <p class="outline-tools"><button type="button" id="outline-close" class="text-link-button">Close all branches</button></p>
+        <ol class="outline-root" id="outline-root"></ol>
+      </div>
+    <aside class="person-panel" id="person-panel" hidden aria-live="polite" aria-labelledby="pp-name">
+    <button type="button" class="pp-close" id="pp-close" aria-label="Close">×</button>
+    <div id="pp-body"></div>
+  </aside>
+    </div>
+    <p class="tree-source">Source: <a href="chronicle/appendix-1.html">Appendix 1</a>, “Descendents of Michel Richard”, in the <a href="chronicle/generation-no-1.html">generation pages</a> of the chronicle. Names and dates are given as the book gives them.</p>
+  </main>
+
+
+  <script src="data/richard-tree.js"></script>
+  <script src="tree.js"></script>
+</body>
+</html>
