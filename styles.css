@@ -112,11 +112,11 @@ h1, h2, h3, .site-name, .chapter-title {
   opacity: 0;
 }
 .coast-label {
-  font-family: "Sorts Mill Goudy", Georgia, serif;
-  font-size: 1.15rem;
-  transform: translate(-50%, -0.4em);
-  background: transparent;
-  padding: 0;
+  font-family: "Crimson Pro", serif;
+  font-size: 0.95rem;
+  transform: translate(-50%, -0.7em);
+  background: rgba(251, 248, 244, 0.78);
+  padding: 0 0.22rem;
 }
 .place-label.show { display: block; }
 .place-label.left { transform: translate(calc(-100% - 8px), -0.7em); }

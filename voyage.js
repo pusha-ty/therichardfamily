@@ -144,11 +144,14 @@
     });
   }
 
-  function setCoastLabels(on) {
+  function setCoastLabels(progress, on) {
     coasts.forEach((coast) => {
       const el = labels.find((node) => node.getAttribute("data-place") === coast.name);
       if (!el) return;
       el.classList.toggle("show", on);
+      // "Acadia" fades in once the ship reaches the far shore (progress 0.46).
+      const opacity = coast.name === "Acadia" ? clamp((progress - 0.46) / 0.04, 0, 1) : 1;
+      el.style.opacity = String(on ? opacity : 0);
       el.style.left = (coast.x / W) * 100 + "%";
       el.style.top = (coast.y / H) * 100 + "%";
     });
@@ -196,7 +199,7 @@
       drawPlaces(progress, 1);
     }
 
-    setCoastLabels(fade === 0);
+    setCoastLabels(progress, fade === 0);
     setPlaceLabels(progress, fade >= 1);
   }
 
